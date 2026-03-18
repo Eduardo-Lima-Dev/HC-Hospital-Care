@@ -1,26 +1,41 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* HC Hospital Care — Brand tokens */
+  --hc-green: #003324;
+  --hc-green-support: #2e6f5b;
+  --hc-offwhite: #f4f6f4;
+  --hc-graphite: #1d1d1d;
+
+  /* Typography (fonts are expected to be provided by the environment) */
+  --font-display: "Neue Montreal", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  --font-body: "Arboria", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+
+  --background: var(--hc-offwhite);
+  --foreground: var(--hc-graphite);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --font-sans: var(--font-body);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-hc-green: var(--hc-green);
+  --color-hc-green-support: var(--hc-green-support);
+  --color-hc-offwhite: var(--hc-offwhite);
+  --color-hc-graphite: var(--hc-graphite);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
 }
